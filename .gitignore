@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual Enviroments
+venv/
+.env
+
+# Django Specific
+db.sqlite3
+
+# macOS
+.DS_Store
+
+# IDEs
+.idea/
+.vscode/

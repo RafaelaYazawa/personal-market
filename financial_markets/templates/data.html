@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}
+Search results
+{% endblock %}
+
+{% block content %}
+{% for info in infos %}
+
+<img src="{{ info.logourl }}" alt="">
+
+<h1 class="pb-3 pt-8 px-6 font-extrabold text-3xl">{{info.longName}} - {{info.symbol}}</h1>
+<h3 class="pb-6 px-6 font-extrabold text-lg">{{info.summaryProfile.industry}}</h3>
+<div class="px-6 pt-2 pb-3">
+
+    <ul class="flex gap-3 py-3">
+        {% for r in info.validRanges %}
+        <li class="border rounded-md px-3 py-2">
+            <a href="?range={{ r }}&interval={{ selected_interval }}">{{ r }}</a>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <div class="grid grid-cols-3 gap-3">
+        {% for h in historical %}
+        <div class="p-3">
+            <h3>
+                Data: {{h.date_format}}
+            </h3>
+
+            <div class="px-3">
+                <p>Abertura do dia: {{h.open}}</p>
+                <p>Máxima do dia: {{h.high}}</p>
+                <p>Mínima do dia: {{h.low}}</p>
+                <p>Fechamento: {{h.close}}</p>
+                <p>Fechamento ajustado: {{ h.adjustedClose }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endfor %}
+{% endblock %}

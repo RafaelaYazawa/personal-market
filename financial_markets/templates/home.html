@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}
+Financial Markets
+{% endblock %}
+
+{% block content %}
+<div class="p-4">
+    <h1 class="text-3xl font-bold pb-5">Lista de empresas</h1>
+    <div>
+        <ul>
+            {% for asset in assets %}
+            <a href="{% url 'asset_detail' asset.stock %}">
+                <li class="hover:text-indigo-500">{{asset.name}}</li>
+            </a>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}
